@@ -170,10 +170,11 @@ textarea:focus-visible {
     letter-spacing: -0.02em;
     color: var(--foreground);
   }
-}
 
-p {
-  margin: 0;
+  /* Must stay layered: unlayered, it overrides every margin utility on <p>. */
+  p {
+    margin: 0;
+  }
 }
 
 .site-shell {
@@ -629,7 +630,8 @@ p {
   max-width: var(--measure-prose);
 }
 
-.mdx-content > *:first-child {
+.mdx-content > *:first-child,
+.mdx-content :is(li, blockquote) > p:first-child {
   margin-top: 0;
 }
 
